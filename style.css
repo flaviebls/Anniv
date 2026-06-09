@@ -1,0 +1,174 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0d0d0d;
+    color: #00ff00;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#terminal {
+    width: 90%;
+    max-width: 600px;
+    height: 80vh;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    text-shadow: 0 0 5px #00ff00;
+    white-space: pre-wrap;
+    z-index: 20;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 18px;
+    background-color: #00ff00;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+
+.hidden { display: none !important; }
+
+#surprise-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#fireworks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.message-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    pointer-events: none;
+}
+
+#neon-text {
+    font-family: sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055;
+    animation: pulse 1.5s infinite alternate;
+}
+
+#sub-text {
+    font-family: sans-serif;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 0 5px #000;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055; }
+    to { text-shadow: 0 0 20px #ff0055, 0 0 30px #ff0055, 0 0 40px #ff0055; }
+}
+
+#photos-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+.photo {
+    position: absolute;
+    border: 6px solid white;
+    border-bottom: 20px solid white;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    opacity: 0;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* MODIFIE LA TAILLE (width) DES PHOTOS ICI : */
+.photo-1 {
+    width: 130px; 
+    top: 8%;
+    left: 5%;
+    --final-transform: rotate(-12deg);
+}
+
+.photo-2 {
+    width: 120px;
+    top: 15%;
+    right: 5%;
+    --final-transform: rotate(15deg);
+}
+
+.photo-3 {
+    width: 200px;
+    bottom: 8%;
+    left: 50%;
+    --final-transform: translateX(-50%) rotate(-5deg); 
+}
+
+@keyframes popIn {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    100% { transform: scale(1) var(--final-transform); opacity: 1; }
+}
+
+#flowers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 30;
+    overflow: hidden;
+}
+
+@keyframes growLine {
+    to { stroke-dashoffset: 0; }
+}
+
+.fleur-unitaire, .feuille-unitaire {
+    position: absolute;
+    transform-origin: center;
+    opacity: 0; 
+}
+
+.fleur-unitaire {
+    width: 65px;
+    height: 65px;
+    z-index: 2;
+    animation: popElement 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.feuille-unitaire {
+    width: 45px;
+    height: 45px;
+    z-index: 1;
+    animation: popElement 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popElement {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(calc(var(--rot) - 45deg)); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(var(--scale)) rotate(var(--rot)); opacity: 1; }
+}
