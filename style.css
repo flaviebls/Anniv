@@ -172,3 +172,40 @@ body {
     0% { transform: translate(-50%, -50%) scale(0) rotate(calc(var(--rot) - 45deg)); opacity: 0; }
     100% { transform: translate(-50%, -50%) scale(var(--scale)) rotate(var(--rot)); opacity: 1; }
 }
+
+/* --- ADAPTATION POUR TÉLÉPHONE (Responsive Design) --- */
+@media (max-width: 768px) {
+    /* On réduit la taille du texte néon */
+    #neon-text {
+        font-size: 2rem; 
+    }
+
+    /* On réorganise les photos pour éviter qu'elles ne se superposent trop */
+    /* On recentre les photos du haut et on les rapproche du texte */
+    .photo-1 {
+        width: 100px;
+        top: 15%;      /* Descendu légèrement */
+        left: 12%;     /* Poussé vers le centre (au lieu de 2%) */
+        --final-transform: rotate(-8deg);
+    }
+
+    .photo-2 {
+        width: 90px;
+        top: 18%;      /* Descendu légèrement */
+        right: 12%;    /* Poussé vers le centre (au lieu de 2%) */
+        --final-transform: rotate(10deg);
+    }
+
+    .photo-3 {
+        width: 140px;
+        bottom: 12%;   
+        left: 50%;
+        --final-transform: translateX(-50%) rotate(-3deg); 
+    }
+
+    /* Ajustement de la taille du terminal pour mobile */
+    #terminal {
+        font-size: 14px;
+        height: 70vh;
+    }
+}

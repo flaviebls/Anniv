@@ -68,7 +68,11 @@ function genererBouquets() {
     let elementsHTML = "";
 
     function creerElements(isLeft) {
-        const nbElements = 150; 
+        const isMobile = window.innerWidth < 768;
+        
+        // On divise drastiquement le nombre sur mobile pour un layout plus propre
+        // 20 par côté = 40 éléments au total (au lieu d'une centaine)
+        const nbElements = isMobile ? 20 : 150; 
         
         for (let i = 0; i < nbElements; i++) {
             let normX = Math.pow(Math.random(), 1.3); 
@@ -79,18 +83,39 @@ function genererBouquets() {
                 normX = normY;
                 normY = temp;
             }
-            let offsetX = normX * 45;
-            let offsetY = normY * 85;
-            let endX = isLeft ? (-5 + offsetX) : (105 - offsetX);
-            let endY = 105 - offsetY; 
+            
+            let endX, endY;
+
+            if (isMobile) {
+                // --- NOUVELLE LOGIQUE EN "U" POUR MOBILE ---
+                
+                // offsetX va de 0 (bord extérieur) à 50 (plein centre)
+                let offsetX = normX * 50; 
+                
+                // Plus la fleur est proche du centre, plus sa hauteur max est écrasée vers 0
+                // Math.pow donne un bel effet courbé naturel
+                let maxOffsetY = 45 * Math.pow(1 - (offsetX / 50), 2); 
+                let offsetY = normY * maxOffsetY + (Math.random() * 3); // +3 pour éviter l'alignement parfait
+                
+                endX = isLeft ? offsetX : (100 - offsetX);
+                endY = 100 - offsetY;
+                
+            } else {
+                // --- LOGIQUE PC ORIGINALE INTACTE ---
+                let offsetX = normX * 45;
+                let offsetY = normY * 85;
+                endX = isLeft ? (-5 + offsetX) : (105 - offsetX);
+                endY = 105 - offsetY; 
+            }
             
             let rot = Math.random() * 360;
             let delay = Math.random() * 2;
-            
             let isFlower = Math.random() > 0.35; 
 
+            // La suite reste identique
             if (isFlower) {
-                let scale = 0.4 + Math.random() * 1.0; 
+                let scaleBase = isMobile ? 0.3 : 0.4;
+                let scale = scaleBase + Math.random() * 1.0; 
                 let type = typesFleurs[Math.floor(Math.random() * typesFleurs.length)];
                 
                 elementsHTML += `<svg class="fleur-unitaire" 
@@ -101,7 +126,8 @@ function genererBouquets() {
                                     <use href="${type}"/>
                                  </svg>`;
             } else {
-                let scale = 0.5 + Math.random() * 1.0;
+                let scaleBase = isMobile ? 0.4 : 0.5;
+                let scale = scaleBase + Math.random() * 1.0;
                 
                 elementsHTML += `<svg class="feuille-unitaire" 
                                       style="left: ${endX}vw; top: ${endY}vh; 
